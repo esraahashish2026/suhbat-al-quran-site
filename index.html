@@ -3,49 +3,461 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="صحبة القرآن — منصة مجانية للتسميع المتبادل للقرآن الكريم، صوتًا فقط، بين رفيقين.">
 <title>صحبة القرآن — تسميع متبادل للقرآن الكريم</title>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f7f5ef; color: #2b2620; line-height: 1.8; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
-  h1 { font-size: 2rem; margin: 0 0 8px; }
-  h2 { font-size: 1.25rem; margin-top: 36px; }
-  .tagline { font-size: 1.1rem; color: #6b5d4f; }
-  .card { background: #fff; border: 1px solid #e5ddcf; border-radius: 16px; padding: 20px 24px; margin-top: 24px; }
-  footer { margin-top: 40px; font-size: 0.9rem; color: #6b5d4f; }
-  a { color: #1a6b4a; }
+  :root {
+    --green: #1B5E4B;
+    --green-dark: #14532D;
+    --green-night: #0E3B2E;
+    --green-soft: #2E7D5B;
+    --green-tint: #E7F0E9;
+    --gold: #C9A227;
+    --gold-dark: #8A6D1B;
+    --gold-soft: #E8D9A8;
+    --gold-tint: #FBF6E3;
+    --cream: #F7F5EF;
+    --ink: #2B2620;
+    --soft: #6B5D4F;
+    --white: #ffffff;
+    --line: #E5DDCF;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif; margin: 0; background: var(--cream); color: var(--ink); line-height: 1.8; }
+  a { color: var(--green); }
+  img { max-width: 100%; display: block; }
+
+  /* ===== Top bar ===== */
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(247,245,239,.96); border-bottom: 1px solid var(--line); }
+  .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--green-dark); text-decoration: none; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--green), var(--green-night)); display: flex; align-items: center; justify-content: center; flex: none; }
+  .brand-mark svg { width: 22px; height: 22px; }
+  .topnav { margin-inline-start: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+  .topnav a { color: var(--soft); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: .95rem; }
+  .topnav a:hover { background: var(--green-tint); color: var(--green-dark); }
+
+  /* ===== Hero ===== */
+  .hero { position: relative; overflow: hidden; background: var(--green-night); color: #fff; }
+  .hero img.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to left, rgba(14,59,46,.88) 0%, rgba(14,59,46,.62) 45%, rgba(14,59,46,.25) 100%); }
+  .hero-glow { position: absolute; z-index: 1; width: 240px; height: 240px; border-radius: 50%; right: 6%; top: 22%; background: radial-gradient(circle, rgba(201,162,39,.55) 0%, rgba(201,162,39,.18) 45%, transparent 70%); filter: blur(6px); animation: floaty 6s ease-in-out infinite; pointer-events: none; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) scale(1); opacity: .85; } 50% { transform: translateY(-14px) scale(1.06); opacity: 1; } }
+  .hero-inner { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 84px 20px 96px; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 6px; line-height: 1.3; }
+  .hero .tagline { font-size: clamp(1.15rem, 3vw, 1.5rem); color: var(--gold-soft); margin: 0 0 18px; font-weight: 700; }
+  .hero p.lead { max-width: 560px; font-size: 1.08rem; margin: 0 0 24px; color: #F1EFE7; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-block; padding: 12px 26px; border-radius: 999px; font-weight: 800; text-decoration: none; font-size: 1rem; border: 2px solid transparent; cursor: pointer; }
+  .btn-gold { background: var(--gold); color: var(--green-night); }
+  .btn-gold:hover { background: #D9B83A; }
+  .btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+  .pill { display: inline-block; margin-top: 22px; padding: 7px 16px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); font-size: .92rem; color: #FFF8DC; }
+
+  /* ===== Sections ===== */
+  section { padding: 64px 20px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .kicker { color: var(--gold-dark); font-weight: 800; letter-spacing: .5px; margin: 0 0 6px; }
+  h2 { font-size: clamp(1.5rem, 4vw, 2rem); color: var(--green-dark); margin: 0 0 12px; line-height: 1.4; }
+  .section-lead { color: var(--soft); max-width: 640px; margin: 0 0 32px; }
+  .alt { background: #fff; border-block: 1px solid var(--line); }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ===== About band ===== */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .about img { border-radius: 24px; box-shadow: 0 18px 40px rgba(20,83,45,.18); }
+  .about p { color: var(--soft); }
+
+  /* ===== Phone mockups ===== */
+  .phones { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+  .phone { width: 270px; flex: none; background: #111; border-radius: 38px; padding: 10px; box-shadow: 0 24px 50px rgba(20,83,45,.25); transform: rotate(-1.5deg); }
+  .phone:nth-child(2) { transform: rotate(1.5deg); }
+  .phone-screen { background: var(--cream); border-radius: 30px; overflow: hidden; min-height: 520px; display: flex; flex-direction: column; }
+  .phone-status { display: flex; justify-content: space-between; padding: 10px 18px 4px; font-size: .75rem; color: var(--soft); font-weight: 700; }
+  .phone-title { text-align: center; font-weight: 800; color: var(--green-dark); padding: 6px 12px 10px; font-size: .98rem; }
+  .phone-body { padding: 4px 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .chips { display: flex; gap: 6px; }
+  .chip { flex: 1; text-align: center; font-size: .78rem; font-weight: 700; padding: 6px 4px; border-radius: 999px; background: #fff; border: 1px solid var(--green); color: var(--green-dark); }
+  .chip.on { background: var(--green); color: #fff; }
+  .mini-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: .82rem; line-height: 1.7; }
+  .mini-card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mini-card .meta { color: var(--soft); font-size: .78rem; }
+  .mini-card .surah { font-weight: 800; color: var(--green-dark); }
+  .nat { display: inline-block; font-size: .72rem; border: 1px solid var(--gold); color: var(--gold-dark); border-radius: 999px; padding: 1px 8px; background: var(--gold-tint); }
+  .mini-btn { display: block; text-align: center; background: var(--green); color: #fff; font-weight: 800; border-radius: 999px; padding: 7px; font-size: .85rem; margin-top: 8px; }
+  .mini-field { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; font-size: .85rem; display: flex; justify-content: space-between; color: var(--ink); }
+  .mini-field b { color: var(--green-dark); }
+  .stepper { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; font-size: .9rem; }
+  .stepper span { width: 28px; height: 28px; border-radius: 50%; background: var(--green-tint); color: var(--green-dark); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+  .phone-nav { margin-top: auto; display: flex; justify-content: space-around; background: #fff; border-top: 1px solid var(--line); padding: 8px 4px 10px; font-size: .68rem; color: var(--soft); }
+  .phone-nav b { color: var(--green); display: block; font-size: 1rem; line-height: 1; }
+  .phone-caption { text-align: center; color: var(--soft); font-size: .92rem; margin-top: 14px; }
+
+  /* ===== Scope demo ===== */
+  .demo { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px; max-width: 720px; margin: 0 auto; box-shadow: 0 12px 32px rgba(20,83,45,.08); }
+  .scope-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .scope-tab { flex: 1; padding: 12px 8px; border-radius: 14px; border: 2px solid var(--line); background: var(--cream); font-weight: 800; font-size: 1rem; color: var(--ink); cursor: pointer; font-family: inherit; }
+  .scope-tab[aria-selected="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  .scope-panel { background: var(--green-tint); border: 1px solid #CFE0D4; border-radius: 16px; padding: 20px 22px; text-align: center; }
+  .scope-panel .big { font-size: 1.35rem; font-weight: 800; color: var(--green-dark); margin: 0 0 4px; }
+  .scope-panel .sub { color: var(--soft); margin: 0; font-size: .95rem; }
+  .scope-panel .sample { margin: 14px 0 0; display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 18px; font-weight: 700; color: var(--green-dark); }
+
+  /* ===== Steps ===== */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px; text-align: center; }
+  .step-num { width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; background: linear-gradient(135deg, var(--green), var(--green-night)); color: var(--gold-soft); font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .step h3 { margin: 0 0 6px; color: var(--green-dark); }
+  .step p { margin: 0; color: var(--soft); font-size: .97rem; }
+
+  /* ===== Features ===== */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 22px; }
+  .feature .icon { width: 48px; height: 48px; border-radius: 14px; background: var(--green-tint); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .feature .icon svg { width: 26px; height: 26px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .feature h3 { margin: 0 0 6px; color: var(--green-dark); font-size: 1.08rem; }
+  .feature p { margin: 0; color: var(--soft); font-size: .95rem; }
+
+  /* ===== FAQ ===== */
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+  .faq-q { width: 100%; text-align: start; background: none; border: 0; padding: 18px 22px; font-family: inherit; font-size: 1.05rem; font-weight: 800; color: var(--green-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq-q .mark { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--green-tint); color: var(--green-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: transform .3s ease; }
+  .faq-item.open .faq-q .mark { transform: rotate(45deg); background: var(--gold); color: var(--green-night); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .faq-a p { margin: 0; padding: 0 22px 18px; color: var(--soft); }
+
+  /* ===== CTA + footer ===== */
+  .cta { background: linear-gradient(135deg, var(--green-night), var(--green)); color: #fff; text-align: center; border-radius: 28px; padding: 48px 24px; }
+  .cta h2 { color: #fff; }
+  .cta p { color: #EDE9DC; max-width: 560px; margin: 0 auto 24px; }
+  footer { background: var(--green-night); color: #CFE0D4; padding: 36px 20px; font-size: .95rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer a { color: var(--gold-soft); }
+  footer .fbrand { font-weight: 800; color: #fff; font-size: 1.1rem; }
+
+  @media (max-width: 760px) {
+    .about { grid-template-columns: 1fr; gap: 24px; }
+    .steps, .features { grid-template-columns: 1fr; }
+    .topnav { display: none; }
+    section { padding: 48px 16px; }
+    .hero-inner { padding: 64px 20px 72px; }
+    .hero-glow { right: 0; top: 8%; width: 180px; height: 180px; }
+    .phone { width: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-glow { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>صحبة القرآن</h1>
-  <p class="tagline">منصة مجانية للتسميع المتبادل للقرآن الكريم — صوتًا فقط، بين رفيقين.</p>
 
-  <div class="card">
-    <h2>ما هي صحبة القرآن؟</h2>
-    <p>صحبة القرآن تطبيق مجاني يجمع بين من يريد تسميع حفظه ومن يريد أن يستمع إليه. تنشئ طلب تسميع بالسورة والوقت المناسب لك، فيحجزه رفيق، وتلتقيان في مكالمة صوتية عبر Google Meet لتسميع الحفظ ومراجعته.</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8D9A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 4.8 7 4.5 4 5.5v12c3-1 6-.7 8 1 2-1.7 5-2 8-1v-12c-3-1-6-.7-8 1z"/><path d="M12 6.5v12"/></svg>
+      </span>
+      صحبة القرآن
+    </a>
+    <nav class="topnav">
+      <a href="#how">كيف يعمل؟</a>
+      <a href="#features">المميزات</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+    </nav>
   </div>
+</header>
 
-  <div class="card">
-    <h2>كيف يعمل؟</h2>
-    <p>١. أنشئ طلب تسميع: اختر السورة أو الجزء أو الحزب، واليوم والوقت والمدة.<br>
-    ٢. يحجز رفيق طلبك — أو احجز أنت طلب رفيق آخر.<br>
-    ٣. يصلك رابط الاجتماع قبل الجلسة، وتلتقيان صوتًا فقط للتسميع.</p>
+<!-- Hero -->
+<div class="hero">
+  <img class="hero-bg" src="assets/hero.jpg" alt="مصحف مفتوح على كرسي خشبي وفانوس مضيء، وقباب مسجد عند الغروب">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <h1>صحبة القرآن</h1>
+    <p class="tagline">معًا.. نسمع ونستمر</p>
+    <p class="lead">منصة مجانية للتسميع المتبادل للقرآن الكريم — صوتًا فقط، بين رفيقين. أنشئ طلب تسميع بالسورة والوقت المناسب لك، فيحجزه رفيق، وتلتقيان لتسميع الحفظ ومراجعته.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#preview">شاهد التطبيق</a>
+      <a class="btn btn-ghost" href="#how">كيف يعمل؟</a>
+    </div>
+    <br>
+    <span class="pill">التطبيق متاح حاليًا للاختبار عبر TestFlight، وسيتوفر قريبًا على App Store</span>
   </div>
+</div>
 
-  <div class="card">
-    <h2>خصوصيتك أولًا</h2>
-    <p>المكالمات صوتية فقط، ولا نطلب رقم هاتفك أبدًا. الرجال والنساء في مسارين منفصلين تمامًا. يمكنك حذف حسابك وبياناتك في أي وقت من داخل التطبيق.</p>
+<!-- About -->
+<section>
+  <div class="wrap about">
+    <div class="reveal">
+      <p class="kicker">رفقة في رحلة القرآن</p>
+      <h2>رفيق يسمعك، وتسمعه — كل يوم</h2>
+      <p>الحفظ يثبت بالتسميع، والتسميع يحتاج رفيقًا حاضرًا في وقتك. في «صحبة القرآن» تجد من يشاركك الورد اليومي: تسمّع حفظك، وتستمع إلى حفظه، في جلسات قصيرة منتظمة، دون مواعيد معقدة أو تكاليف.</p>
+      <p>كل جلسة بين شخصين فقط، صوتًا فقط، وفي مسار منفصل للرجال والنساء — لتحفظ خصوصيتك وتركيزك.</p>
+    </div>
+    <div class="reveal">
+      <img src="assets/misbaha.jpg" alt="سبحة خشبية على مصحف مغلق بغلاف أخضر على قماش كريمي في ضوء النافذة" loading="lazy">
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h2>التطبيق</h2>
-    <p>التطبيق متاح حاليًا للاختبار عبر TestFlight، وسيتوفر قريبًا على App Store.</p>
+<!-- App preview -->
+<section class="alt" id="preview">
+  <div class="wrap">
+    <p class="kicker reveal">لمحة من داخل التطبيق</p>
+    <h2 class="reveal">هكذا يبدو التطبيق</h2>
+    <p class="section-lead reveal">لوحة الطلبات المتاحة، وإنشاء طلب جديد — بتصميم هادئ بألوان الأخضر والذهبي.</p>
+    <div class="phones">
+      <div class="reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><span>صحبة القرآن</span></div>
+            <div class="phone-title">الطلبات المتاحة</div>
+            <div class="phone-body">
+              <div class="chips">
+                <span class="chip on">الكل</span>
+                <span class="chip">صباحًا</span>
+                <span class="chip">مساءً</span>
+              </div>
+              <div class="mini-card">
+                <div class="row"><span class="meta">الخميس، 24 أبريل • 5:00 مساءً</span><span>☀</span></div>
+                <div class="surah">سورة البقرة — 20 آية</div>
+                <div class="row"><span class="nat">🌍 أي جنسية</span><span class="meta">رفيق مطلوب</span></div>
+                <span class="mini-btn">قبول الطلب</span>
+              </div>
+              <div class="mini-card">
+                <div class="row"><span class="meta">الجمعة، 25 أبريل • 8:00 صباحًا</span><span>☀</span></div>
+                <div class="surah">من سورة الرحمن إلى سورة الواقعة</div>
+                <div class="row"><span class="nat">🇪🇬 مصرية</span><span class="meta">رفيقة مطلوبة</span></div>
+                <span class="mini-btn">قبول الطلب</span>
+              </div>
+            </div>
+            <div class="phone-nav"><span><b>⌂</b>الرئيسية</span><span><b>▦</b>الطلبات</span><span><b>＋</b>إنشاء طلب</span><span><b>◉</b>جلساتي</span><span><b>○</b>حسابي</span></div>
+          </div>
+        </div>
+        <p class="phone-caption">لوحة الطلبات المتاحة</p>
+      </div>
+      <div class="reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><span>صحبة القرآن</span></div>
+            <div class="phone-title">إنشاء طلب جديد</div>
+            <div class="phone-body">
+              <div class="mini-field"><span>متى؟</span><b>الخميس، 24 أبريل</b></div>
+              <div class="mini-field"><span>الساعة</span><b>5:00 مساءً</b></div>
+              <div class="mini-field"><span>من أي جنسية؟</span><b>أي جنسية</b></div>
+              <div class="chips">
+                <span class="chip on">سورة</span>
+                <span class="chip">جزء</span>
+                <span class="chip">حزب</span>
+              </div>
+              <div class="mini-field"><span>السورة</span><b>سورة البقرة</b></div>
+              <div class="stepper"><span>−</span><b>20 آية</b><span>＋</span></div>
+              <span class="mini-btn">نشر الطلب</span>
+            </div>
+            <div class="phone-nav"><span><b>⌂</b>الرئيسية</span><span><b>▦</b>الطلبات</span><span><b>＋</b>إنشاء طلب</span><span><b>◉</b>جلساتي</span><span><b>○</b>حسابي</span></div>
+          </div>
+        </div>
+        <p class="phone-caption">إنشاء طلب تسميع جديد</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <footer>
-    <p>للتواصل: <a href="mailto:suhbat.alquran2026@gmail.com">suhbat.alquran2026@gmail.com</a><br>
-    <a href="privacy.html">سياسة الخصوصية</a></p>
-  </footer>
-</main>
+<!-- Scope demo -->
+<section>
+  <div class="wrap">
+    <p class="kicker reveal">جرّب بنفسك</p>
+    <h2 class="reveal">اختر نطاق التسميع</h2>
+    <p class="section-lead reveal">في التطبيق تسمّع سورة كاملة، أو جزءًا، أو حزبًا — جرّب التبديل بينها:</p>
+    <div class="demo reveal">
+      <div class="scope-tabs" role="tablist" aria-label="نطاق التسميع">
+        <button class="scope-tab" role="tab" aria-selected="true" data-scope="surah">سورة</button>
+        <button class="scope-tab" role="tab" aria-selected="false" data-scope="juz">جزء</button>
+        <button class="scope-tab" role="tab" aria-selected="false" data-scope="hizb">حزب</button>
+      </div>
+      <div class="scope-panel">
+        <p class="big" id="scopeTitle">سورة البقرة</p>
+        <p class="sub" id="scopeSub">من الآية 1 إلى الآية 20</p>
+        <p class="sample" id="scopeSample">مدة الجلسة المقترحة: 30 دقيقة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="alt" id="how">
+  <div class="wrap">
+    <p class="kicker reveal">كيف يعمل؟</p>
+    <h2 class="reveal">ثلاث خطوات لجلسة تسميع</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>أنشئ طلبًا</h3>
+        <p>اختر السورة أو الجزء أو الحزب، واليوم والوقت والمدة المناسبة لك.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>يحجزه رفيق</h3>
+        <p>يحجز رفيق طلبك — أو احجز أنت طلبًا متاحًا من لوحة الطلبات.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>التقيا صوتًا</h3>
+        <p>يصلكما رابط اجتماع Google Meet قبل الجلسة، وتلتقيان صوتًا فقط للتسميع والمراجعة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <div class="wrap">
+    <p class="kicker reveal">لماذا صحبة القرآن؟</p>
+    <h2 class="reveal">مميزات صُممت لراحتك</h2>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>مجاني تمامًا</h3>
+        <p>التسميع المتبادل بين الرفقاء مجاني، بلا اشتراكات وبلا رسوم خفية.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10a7 7 0 0 1-14 0M12 17v4"/></svg></div>
+        <h3>صوت فقط</h3>
+        <p>الجلسات صوتية فقط — بلا كاميرا، لتحفظ خصوصيتك وتركيزك على التسميع.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>بلا أرقام هواتف</h3>
+        <p>لا نطلب رقم هاتفك أبدًا، ولا نشارك أي بيانات تواصل بين الأعضاء.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3.5 20c.5-3.5 2.8-5.5 5.5-5.5S13.5 16.5 14 20M14.5 20c.4-2.5 1.8-4 3.5-4 1.5 0 2.5 1 2.8 3"/></svg></div>
+        <h3>مساران منفصلان</h3>
+        <p>الرجال والنساء في مسارين منفصلين تمامًا، في الطلبات والجلسات.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>تذكير قبل الجلسة</h3>
+        <p>يصلك تذكير قبل جلستك برابط الاجتماع، فلا يفوتك موعدك.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg></div>
+        <h3>رفقة ثابتة</h3>
+        <p>تابع مشاركاتك وتقدمك، وابنِ عادة تسميع يومية مع رفقاء تثق بهم.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <p class="kicker reveal">الأسئلة الشائعة</p>
+    <h2 class="reveal">عندك سؤال؟</h2>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل التسميع في التطبيق مجاني؟<span class="mark">+</span></button>
+        <div class="faq-a"><p>نعم، التسميع المتبادل بين الرفقاء مجاني تمامًا — تنشئ طلبًا أو تحجز طلبًا، وتلتقي برفيقك دون أي رسوم.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل أحتاج إلى حساب Google للانضمام إلى الجلسة؟<span class="mark">+</span></button>
+        <div class="faq-a"><p>لا، يكفي الضغط على رابط الاجتماع الذي يصلك قبل الجلسة؛ تنضم من المتصفح أو من تطبيق Google Meet دون الحاجة إلى حساب.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">كيف تتم جلسة التسميع؟<span class="mark">+</span></button>
+        <div class="faq-a"><p>تنشئ طلبًا بالسورة أو الجزء أو الحزب والوقت المناسب، فيحجزه رفيق — أو تحجز أنت طلبًا متاحًا. قبل الجلسة يصلكما رابط الاجتماع، وتلتقيان صوتًا فقط: يسمّع أحدكما حفظه والآخر يستمع إليه ويراجع معه.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">هل تُسجَّل المكالمات؟<span class="mark">+</span></button>
+        <div class="faq-a"><p>لا، المكالمات صوتية فقط ولا تُسجَّل ولا يُحفَظ محتواها. ويمكنك حذف حسابك وبياناتك في أي وقت من داخل التطبيق.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>ابدأ رحلة الحفظ مع رفيق</h2>
+      <p>التطبيق متاح حاليًا للاختبار عبر TestFlight. انضم إلى قائمة المختبرين وكن من أوائل من يسمّع ويُسمَع في «صحبة القرآن».</p>
+      <a class="btn btn-gold" href="mailto:suhbat.alquran2026@gmail.com?subject=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%B5%D8%AD%D8%A8%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86">تواصل معنا للتجربة</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fbrand">صحبة القرآن</div>
+      <div>معًا.. نسمع ونستمر</div>
+    </div>
+    <div>
+      للتواصل: <a href="mailto:suhbat.alquran2026@gmail.com">suhbat.alquran2026@gmail.com</a><br>
+      <a href="privacy.html">سياسة الخصوصية</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Scope-picker demo
+  var scopes = {
+    surah: { title: "سورة البقرة", sub: "من الآية 1 إلى الآية 20", sample: "مدة الجلسة المقترحة: 30 دقيقة" },
+    juz: { title: "الجزء الثلاثون", sub: "من سورة النبأ إلى سورة الناس", sample: "مدة الجلسة المقترحة: 45 دقيقة" },
+    hizb: { title: "الحزب الأول", sub: "من سورة الفاتحة إلى الآية 74 من سورة البقرة", sample: "مدة الجلسة المقترحة: 30 دقيقة" }
+  };
+  var tabs = document.querySelectorAll(".scope-tab");
+  var title = document.getElementById("scopeTitle");
+  var sub = document.getElementById("scopeSub");
+  var sample = document.getElementById("scopeSample");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+      tab.setAttribute("aria-selected", "true");
+      var data = scopes[tab.getAttribute("data-scope")];
+      title.textContent = data.title;
+      sub.textContent = data.sub;
+      sample.textContent = data.sample;
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll(".faq-item").forEach(function (item) {
+    var btn = item.querySelector(".faq-q");
+    var ans = item.querySelector(".faq-a");
+    btn.addEventListener("click", function () {
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function (other) {
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.maxHeight = null;
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!open) {
+        item.classList.add("open");
+        ans.style.maxHeight = ans.scrollHeight + "px";
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  // Fade-in on scroll
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
